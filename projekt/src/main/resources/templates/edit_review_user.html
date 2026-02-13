@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vélemény Szerkesztése</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <style>
+        .fejlec {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 25%;
+            margin: auto;
+        }
+
+        form {
+            width: 60%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input[type="text"],
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4DA8DA;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+        
+         /*NAVBAR*/
+    	
+		a.navbar-brand {
+		    white-space: normal;
+		    text-align: center;
+		    word-break: break-all;
+		}
+		
+		
+		
+		.navbar-nav .nav-item {
+		    margin-left: 10px;
+		}
+		
+		.navbar-nav .nav-item .nav-link {
+		    color: #0366d6;
+		    transition: color 0.3s, background-color 0.3s;
+		    height: 50px;
+		    font-size: 24px;
+		}
+		
+		.navbar-nav .nav-item .nav-link:hover {
+		    color: #ffffff;
+		    background-color: #c7c6c3;
+		    border-radius: 5px;
+		}
+		
+		.navbar-nav .nav-item .nav-link.active {
+		    color: #ffffff;
+		    background-color: #007bff;
+		    font-weight: bold;
+		    border-radius: 5px;
+		    transition: color 0.3s, background-color 0.3s;
+		}
+    </style>
+</head>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <!-- Logo vagy cím a bal oldalon -->
+            <a class="navbar-brand" href="/">
+                <img src="/images/logo.jpg" alt="MovieBase Logo" style="width: 140px; height: 100px; margin-right: 8px;">
+            </a>
+
+            <!-- Nav elemek jobbra tolása -->
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/">Főoldal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/movie">Filmek/Sorozatok</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/actor">Színészek</a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/loginuser">Bejelentkezés</a>
+                    </li>
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/register">Regisztráció</a>
+                    </li>
+                    <li sec:authorize="hasAuthority('ROLE_ADMIN')" class="nav-item">
+                        <a class="nav-link text-dark" href="/admin">ADMIN</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark active" href="/profile">Profil</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/logout">Kijelentkezés</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<body>
+<div class="fejlec">
+    <h2>Vélemény Szerkesztése</h2>
+    <button class="btn btn-admin" onclick="window.location.href='/profile'">Vissza</button>
+</div>
+<br>
+<form th:action="@{/profile/review/update}" method="post" class="bg-light p-4 rounded shadow">
+    <!-- Film ID -->
+    <div class="form-group">
+        <label for="movieId" class="font-weight-bold">Film ID:</label>
+        <input type="text" id="movieId" name="movieId" th:value="${review.movie_id}" readonly class="form-control">
+    </div>
+
+    <!-- Felhasználó ID -->
+    <div class="form-group">
+        <label for="userId" class="font-weight-bold">Felhasználó ID:</label>
+        <input type="text" id="userId" name="userId" th:value="${review.user_id}" readonly class="form-control">
+    </div>
+
+    <!-- Vélemény -->
+    <div class="form-group">
+        <label for="description" class="font-weight-bold">Vélemény:</label>
+        <textarea id="description" name="description" rows="5" required th:text="${review.description}"></textarea>
+    </div>
+
+    <!-- Mentés gomb -->
+    <button type="submit" class="btn btn-primary btn-block">Vélemény Frissítése</button>
+</form>
+</body>
+</html>

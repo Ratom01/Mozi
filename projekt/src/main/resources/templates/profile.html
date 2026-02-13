@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Profil oldal</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel='stylesheet' href='profile.css'>
+    <link rel='stylesheet' href='style.css'>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <style>
+        table {
+            border: none;
+        }
+
+        table td, table th {
+            border: none;
+        }
+        .btn-edit {
+            background-color: #ffc107; /* Sárga szerkesztés gomb */
+            color: black;
+        }
+    </style>
+
+</head>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <img src="/images/logo.jpg" alt="MovieBase Logo" style="width: 140px; height: 100px; margin-right: 8px;">
+            </a>
+
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/">Főoldal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/movie">Filmek/Sorozatok</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/actor">Színészek</a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/loginuser">Bejelentkezés</a>
+                    </li>
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/register">Regisztráció</a>
+                    </li>
+                    <li sec:authorize="hasAuthority('ROLE_ADMIN')" class="nav-item">
+                        <a class="nav-link text-dark" href="/admin">ADMIN</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark active" href="/profile">Profil</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/logout">Kijelentkezés</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<body>
+<div class="favorite-movies-container">	
+	<div class="profile-container">
+	    <h2>Profilod adatai:</h2>
+	    <table class="profile-table">
+	        <tbody>
+	        <tr>
+	            <td><strong>Név:</strong></td>
+	            <td th:text="${users.userName}"></td>
+	        </tr>
+	        <tr>
+	            <td><strong>Email:</strong></td>
+	            <td th:text="${users.email}"></td>
+	        </tr>
+	        <tr>
+	            <td><strong>Közzétett vélemények száma:</strong></td>
+	            <td th:text="${#lists.size(reviews)}"></td>
+	        </tr>
+	        </tbody>
+	    </table>
+	
+	</div>
+	<!-- Adatok módosítása -->
+	<div class="profile-container">
+	    <h2>Adatok módosítása:</h2>
+	    <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#updateInfo" aria-expanded="false" aria-controls="updateInfo">
+	        Felhasználói adatok módosítása
+	    </button>
+	    <div class="collapse mt-3" id="updateInfo">
+	        <!-- Felhasználónév -->
+	        <div class="profile-container">
+	            <h4>Felhasználónév módosítása:</h4>
+	            <form th:action="@{/updateUsername}" method="post">
+	                <div class="form-group">
+	                    <label for="username">Új felhasználónév:</label>
+	                    <input type="text" class="form-control" id="username" name="username" th:value="${users.userName}" required>
+	                </div>
+	                <button type="submit" class="btn btn-primary">Mentés</button>
+	            </form>
+	        </div>
+	        <!-- Email -->
+	        <div class="profile-container mt-4">
+	            <h4>Email módosítása:</h4>
+	            <form th:action="@{/updateEmail}" method="post">
+	                <div class="form-group">
+	                    <label for="email">Új email cím:</label>
+	                    <input type="email" class="form-control" id="email" name="email" th:value="${users.email}" required>
+	                </div>
+	                <button type="submit" class="btn btn-primary">Mentés</button>
+	            </form>
+	        </div>
+	        <!-- Jelszó -->
+	        <div class="profile-container mt-4">
+	            <h4>Jelszó módosítása:</h4>
+	            <form th:action="@{/updatePassword}" method="post">
+	                <div class="form-group">
+	                    <label for="password">Új jelszó:</label>
+	                    <input type="password" class="form-control" id="password" name="password" required>
+	                </div>
+	                <button type="submit" class="btn btn-primary">Mentés</button>
+	            </form>
+	        </div>
+	    </div>
+	</div>
+
+<!--Kedvencek-->
+
+
+    <h2>Kedvenc Filmjeid:</h2>
+    <div th:if="${#lists.isEmpty(favoriteMovies)}">
+        <p>Még nem jelöltél meg kedvenc filmet!</p>
+    </div>
+    <table th:unless="${#lists.isEmpty(favoriteMovies)}" class="favorites-table">
+        <thead>
+        <tr>
+            <th>Film neve:</th>
+            <th>Leírás:</th>
+            <th>Megjelenési év:</th>
+            <th>Műveletek:</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="movie : ${favoriteMovies}">
+            <td th:text="${movie.name}"></td>
+            <td th:text="${movie.description}"></td>
+            <td th:text="${movie.release}"></td>
+            <td>
+                <center>
+                <form th:action="@{/profile/favorite/removes}" method="post" style="display: inline;">
+                    <input type="hidden" name="movieId" th:value="${movie.id}" />
+                    <button type="submit" class="btn btn-danger">Törlés</button>
+                </form>
+                </center>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+
+<!--Értékelések-->
+
+
+
+    <h2>Saját Értékeléseid:</h2>
+    <!-- Ha nincs értékelés, jelenjen meg egy üzenet -->
+    <div th:if="${#lists.isEmpty(ratings)}">
+        <p>Még nem értékeltél egyetlen filmet sem!</p>
+    </div>
+    <!-- Ha van értékelés, jelenjen meg a táblázat -->
+    <table th:unless="${#lists.isEmpty(ratings)}" class="ratings-table">
+        <thead>
+        <tr>
+            <th>Film neve:</th>
+            <th>Értékelés:</th>
+            <th>Értékelés ideje:</th>
+            <th>Törlés:</th>
+            <th>Módosítás:</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iteráció az értékelések listáján -->
+        <tr th:each="ratingWithMovieName : ${ratings}">
+            <td th:text="${ratingWithMovieName['movieName']}"></td>
+            <td th:text="${ratingWithMovieName['rating'].rating}"></td>
+            <td th:text="${ratingWithMovieName['rating'].date}"></td>
+            <td>
+                <!-- Törlés gomb -->
+                <center>
+                <form th:action="@{/profile/rating/delete}" method="post" style="display: inline;">
+                    <input type="hidden" name="movieId" th:value="${ratingWithMovieName['rating'].movie_id}" />
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn btn-danger">Törlés</button>
+                </form>
+                </center>
+            </td>
+            <td>
+                <center>
+                <a th:href="@{/profile/rating/edit/{movieId}/{userId}(movieId=${ratingWithMovieName['rating'].movie_id}, userId=${ratingWithMovieName['rating'].user_id})}"
+                   class="btn btn-edit">
+                    Szerkesztés
+                </a>
+                </center>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+
+
+<!--Vélemények-->
+<br/><br>
+
+    <h2>Saját Véleményeid:</h2>
+    <div th:if="${#lists.isEmpty(reviews)}">
+        <p>Még nem írtál véleményt egyetlen filmhez sem! :(</p>
+    </div>
+    <table th:unless="${#lists.isEmpty(reviews)}" class="reviews-table">
+        <thead>
+        <tr>
+            <th>Film neve:</th>
+            <th>Vélemény:</th>
+            <th>Közzététel ideje:</th>
+            <th>Törlés:</th>
+            <th>Módosítás:</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="review : ${reviews}">
+            <td th:text="${review.movieName}"></td>
+            <td th:text="${review.description}"></td>
+            <td th:text="${review.date}"></td>
+            <td>
+                <!-- Törlés gomb -->
+                <center>
+                <form th:action="@{/profile/review/delete/}" method="post" style="display: inline;">
+                    <input type="hidden" name="movieId" th:value="${review.movie_id}" />
+                    <button type="submit" class="btn btn-danger">Törlés</button>
+                </form>
+                </center>
+            </td>
+            <td>
+                <center>
+                <!-- Frissítés gomb -->
+                <a th:href="@{/profile/review/edit/{movie_id}/{user_id}(movie_id=${review.movie_id}, user_id=${review.user_id})}">
+                    <button type="button" class="btn btn-edit">Szerkesztés</button>
+                </a>
+                </center>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<footer class="footer">
+
+    <center><p>A projekt készült 2024-ben - Rendszerfejlesztés I. gyakorlat beadandó </p> </center>
+
+</footer>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin menü</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel='stylesheet' href='style.css'>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+	<style type="text/css">
+		.main-container {
+		    width: 80%;
+		    margin: 0 auto;
+		    padding: 20px;
+		    background-color: #f9f9f9;
+		    border-radius: 8px;
+		    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+		
+		
+		.main-container h2 {
+		    text-align: center;
+		    font-size: 24px;
+		    color: #333;
+		    margin-bottom: 20px;
+		}
+		
+		.main-table {
+		    width: auto;
+		    max-width: 100%;
+		    margin-left: auto;
+	        margin-right: auto; 
+		    border-collapse: collapse;
+		    margin-top: 50px;
+		    margin-bottom: 50px;
+		}
+		
+		.main-table th, .main-table td {
+		    text-align: left;
+		    padding: 10px 15px;
+		    border: 1px solid #ddd;
+		}
+		
+		.main-table th {
+		    background-color: #007bff;
+		    font-weight: bold;
+			color: white;
+			text-transform: uppercase;
+		}
+		
+		.main-table tr:nth-child(even) {
+		    background-color: #f9f9f9;
+		}
+		
+		.main-table tr:hover {
+		    background-color: #f1f1f1;
+		}
+		
+		.main-container p {
+		    font-size: 18px;
+		    color: #666;
+		    text-align: center;
+		    margin-top: 20px;
+		}
+		.nav ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        .nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .nav ul li a:hover {
+            color: #0056b3;
+        }
+		#nav {
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		    margin-bottom: 50px;
+		}
+		
+    /* Alapvető gombstílusok */
+    .btn {
+        display: inline-block;
+        padding: 4px 8px;
+        font-size: 16px;
+        margin-bottom:4px;
+        margin-top: 4px;
+        font-weight: bold;
+        text-align: center;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    /* Gombok színstílusai */
+    .btn-add {
+        background-color: #28a745; /* Zöld hozzáadás gomb */
+        color: white;
+    }
+
+    .btn-edit {
+        background-color: #ffc107; /* Sárga szerkesztés gomb */
+        color: black;
+    }
+
+    .btn-delete {
+        background-color: #dc3545; /* Piros törlés gomb */
+        color: white;
+    }
+
+    /* Hover és fókusz effektusok */
+    .btn:hover {
+        filter: brightness(1.1);
+    }
+	.btn-delete:hover{
+        filter: brightness(0.5);
+    }
+    .btn:active {
+        transform: scale(0.98);
+    }
+	</style>
+
+</head>
+<header>
+   <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+      <div class="container-fluid">
+         <!-- Logo vagy cím a bal oldalon -->
+         <a class="navbar-brand" href="/">
+            <img src="/images/logo.jpg" alt="MovieBase Logo" style="width: 140px; height: 100px; margin-right: 8px;">
+         </a>
+
+         <!-- Nav elemek jobbra tolása -->
+         <div class="collapse navbar-collapse">
+            <ul class="navbar-nav">
+               <li class="nav-item">
+                  <a class="nav-link text-dark" href="/">Főoldal</a>
+               </li>
+               <li class="nav-item">
+                  <a class="nav-link text-dark" href="/movie">Filmek/Sorozatok</a>
+               </li>
+               <li class="nav-item">
+                  <a class="nav-link text-dark" href="/actor">Színészek</a>
+               </li>
+
+            </ul>
+         </div>
+         <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+               <li sec:authorize="!isAuthenticated()" class="nav-item">
+                  <a class="nav-link text-dark" href="/loginuser">Bejelentkezés</a>
+               </li>
+               <li sec:authorize="!isAuthenticated()" class="nav-item">
+                  <a class="nav-link text-dark" href="/register">Regisztráció</a>
+               </li>
+               <li sec:authorize="hasAuthority('ROLE_ADMIN')" class="nav-item">
+                  <a class="nav-link text-dark active" href="/admin">ADMIN</a>
+               </li>
+               <li sec:authorize="isAuthenticated()" class="nav-item">
+                  <a class="nav-link text-dark" href="/profile">Profil</a>
+               </li>
+               <li sec:authorize="isAuthenticated()" class="nav-item">
+                  <a class="nav-link text-dark" href="/logout">Kijelentkezés</a>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </nav>
+</header>
+<body>
+<div class="main-container">
+	<div id="nav">
+	  <nav class="nav">
+        <ul>
+            <li><a href="#movies">Filmek/Sorozatok</a></li>
+            <li><a href="#users">Regisztrált Felhasználók</a></li>
+             <li><a href="#actor">Színészek</a></li>
+            <li><a href="#genre">Műfajok</a></li>
+            <li><a href="#favorites">Kedvencek</a></li>
+            <li><a href="#reviews">Vélemények</a></li>
+            <li><a href="#ratings">Értékelések</a></li>
+        </ul>
+    </nav>
+    </div>
+	<div id="movies">
+		<h2>Filmek Adatbázis:</h2>
+		<center><a href="/admin/movie/addmovie"><button class="btn btn-add">Új film hozzáadása</button></a> <!-- Új gomb a film hozzáadásához --></center>
+		<table class="main-table">
+			<thead>
+			<tr>
+				<th>ID</th>
+				<th>Név</th>
+				<th>Időtartam</th>
+				<th>Megjelenés</th>
+				<th>Rendező</th>
+				<th>Leírás</th>
+				<th>Évad</th>
+				<th>Epizód</th>
+				<th>Műveletek</th> <!-- Új oszlop a műveletekhez -->
+			</tr>
+			</thead>
+			<tbody>
+			<tr th:each="movie,iter : ${movies}">
+				<td th:text="${movie.id}"></td>
+				<td th:text="${movie.name}"></td>
+				<td th:text="${movie.time / 60}+'h '+${movie.time % 60}+min"></td>
+				<td th:text="${movie.release}"></td>
+				<td th:text="${movie.director}"></td>
+				<td th:text="${movie.description}"></td>
+				<td th:text="${movie.season != null ? movie.season : 'N/A'}"></td>
+				<td th:text="${movie.episode != null ? movie.episode : 'N/A'}"></td>
+
+				<td>
+					<center>
+					<form th:action="@{'/admin/movie/delete/' + ${movie.id}}" method="post">
+						<button class="btn btn-delete" type="submit">Törlés</button>
+					</form>
+					<a th:href="@{'admin/movie/edit/' + ${movie.id}}"><button class="btn btn-edit">Szerkesztés</button></a> <!-- Szerkesztés gomb -->
+					</center>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div id="users">
+	    <h2>Regisztrált Felhasználók:</h2>
+	    <center><a href="/admin/user/adduser"><button class="btn btn-add">Felhasználó hozzáadása</button></a> </center>
+	    <table class="main-table">
+	        <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>Name</th>
+	            <th>Email</th>
+	            <th>Password</th>
+	            <th>Role</th>
+	            <th>Műveletek</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <!--span th:each="task,iter : ${foo.tasks}"-->
+	        <tr th:each="user,iter : ${users}">
+	            <td th:text="${user.id}"></td>
+	            <td th:text="${user.userName}"></td>
+	            <td th:text="${user.email}"></td>
+	            <td th:text="${user.password}"></td>
+	            <td th:text="${user.role}"></td>
+	            <td>
+	            	<center>
+	            	<form th:action="@{'/admin/user/delete/' + ${user.id}}" method="post">
+						<button type="submit" class="btn btn-delete">Törlés</button>
+					</form>
+				    <a th:href="@{/admin/user/edit/{id}(id=${user.id})}">
+				        <button class="btn btn-edit">Szerkesztés</button>
+				    </a>
+				    </center>
+				</td>
+
+	            
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+	<div id="actor">
+	    <h2>Színészek:</h2>
+	    <center><a href="/admin/actor/addactor"><button class="btn btn-add">Színész hozzáadása</button></a> </center>
+	    <table class="main-table">
+	        <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>Name</th>
+	            <th>Törlés</th>
+	            <th>Szerkesztés</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <!--span th:each="task,iter : ${foo.tasks}"-->
+	        <tr th:each="actor,iter : ${actors}">
+	            <td th:text="${actor.actor_id}"></td>
+	            <td th:text="${actor.name}"></td>
+	            <td>
+	            <center>
+	            <form th:action="@{'/admin/actor/delete/' + ${actor.actor_id}}" method="post">
+						<button type="submit" class="btn btn-delete">Törlés</button>
+				</form>
+				</center>
+				</td>
+				<td>
+				<center>
+				<a th:href="@{/admin/actor/edit/{id}(id=${actor.actor_id})}">
+				        <button class="btn btn-edit">Szerkesztés</button>
+				</a>
+				</center>
+				</td>
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+
+	<div id="genre">
+	    <h2>Műfajok:</h2>
+	    <center><a href="/admin/genre/addgenre"><button class="btn btn-add">Műfaj hozzáadása</button></a> </center>
+	    <table class="main-table">
+	        <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>Name</th>
+	            <th>Törlés:</th>
+	             <th>Szerkesztés</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <!--span th:each="task,iter : ${foo.tasks}"-->
+	        <tr th:each="genres,iter : ${genres}">
+	            <td th:text="${genres.genre_id}"></td>
+	            <td th:text="${genres.name}"></td>
+	            <td>
+	            <center>
+		            <form th:action="@{'/admin/genre/delete/' + ${genres.genre_id}}" method="post">
+							<button type="submit" class="btn btn-delete">Törlés</button>
+					</form>
+				</center>
+				</td>
+				<td>
+				<center>
+				<a th:href="@{/admin/genre/edit/{id}(id=${genres.genre_id})}">
+				        <button class="btn btn-edit">Szerkesztés</button>
+				</a>
+				</center>
+				</td>
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+	<div id="favorites">
+	    <h2>Kedvencek listák:</h2>
+	    <table class="main-table">
+	        <thead>
+	        <tr>
+	            <th>User_ID</th>
+	            <th>Movie_ID</th>
+	            <th>Műveletek</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <!--span th:each="task,iter : ${foo.tasks}"-->
+	        <tr th:each="favorite,iter : ${favorites}">
+	            <td th:text="${favorite.user_id}"></td>
+	            <td th:text="${favorite.movie_id}"></td>
+	            <td>
+					<center>
+						<form th:action="@{'/admin/favorite/delete/' + ${favorite.user_id} + '/' + ${favorite.movie_id}}" method="post">
+						    <button class="btn btn-delete" type="submit">Törlés</button>
+						</form>
+					</center>
+				</td>
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+	<div id="reviews">
+		<h2>Vélemények:</h2>
+		<table class="main-table">
+			<thead>
+			<tr>
+				<th>User_ID</th>
+				<th>Movie_ID</th>
+				<th>Description</th>
+				<th>Date</th>
+				<th>Törlés:</th>
+			</tr>
+			</thead>
+			<tbody>
+			<!--span th:each="task,iter : ${foo.tasks}"-->
+			<tr th:each="review,iter : ${reviews}">
+				<td th:text="${review.user_id}"></td>
+				<td th:text="${review.movie_id}"></td>
+				<td th:text="${review.description}"></td>
+				<td th:text="${review.date}"></td>
+				<td>
+					<form th:action="@{'/admin/review/delete/' + ${review.movie_id} + '/' + ${review.user_id}}" method="post">
+					    <button class="btn btn-delete"type="submit">Törlés</button>
+					</form>
+				</td>
+			
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="ratings">
+	    <h2>Értékelések:</h2>
+	    <table class="main-table">
+	        <thead>
+	        <tr>
+	            <th>User_ID</th>
+	            <th>Movie_ID</th>
+	            <th>Rating</th>
+	            <th>Date</th>
+	            <th>Műveletek</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <!--span th:each="task,iter : ${foo.tasks}"-->
+	        <tr th:each="rating,iter : ${ratings}">
+	            <td th:text="${rating.user_id}"></td>
+	            <td th:text="${rating.movie_id}"></td>
+	            <td th:text="${rating.rating}"></td>
+	            <td th:text="${rating.date}"></td>
+	            <td>
+					<center>
+					<form th:action="@{'/admin/rating/delete/' + ${rating.movie_id} + '/' + ${rating.user_id}}" method="post">
+						<button class="btn btn-delete" type="submit">Törlés</button>
+					</form>
+					<a th:href="@{'/admin/rating/edit/' + ${rating.movie_id} + '/' + ${rating.user_id}}"><button class="btn btn-edit">Szerkesztés</button></a> <!-- Szerkesztés gomb -->
+					</center>
+				</td>
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+</div>
+<footer class="footer">
+
+    <center><p>A projekt készült 2024-ben - Rendszerfejlesztés I. gyakorlat beadandó </p> </center>
+
+</footer>
+</body>
+</html>

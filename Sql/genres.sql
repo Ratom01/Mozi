@@ -1,0 +1,19 @@
+INSERT INTO 
+public."genres"(genre_id, name)
+VALUES 
+(1, 'Drama'),
+(2, 'Crime'),
+(3, 'Action'),
+(4, 'Thriller'),
+(5, 'Adventure'),
+(6, 'Fantasy'),
+(7, 'Biography'),
+(8, 'History'),
+(9, 'Western'),	
+(10, 'Documentary'),
+(11, 'Animation'),
+(12, 'Family'),
+(13, 'Comedy'),
+(14, 'Sci-Fi'),
+(15, 'Horror'),
+(16, 'Mystery');

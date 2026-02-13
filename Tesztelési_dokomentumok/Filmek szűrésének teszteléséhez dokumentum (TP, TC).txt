@@ -1,0 +1,78 @@
+# Tesztjegyzőkönyv - `Filmek szűréséhez'
+
+Az alábbi tesztdokumentum a `MovieBase` projekthez tartozó `8.3.17.7. Filmek szűréséhez` funkcióihoz készült. Felelőse: `Vass Levente`.
+
+``` 
+A tesztelési dokumentáció áttekinthetősége érdekében egy jegyzőkönyv egy adott témához tartozó funkciókat tartalmazza (pl. vektorműveletek), nem pedig az összes funkciót egy fájlba sűrítve.
+```
+
+## 1. Teszteljárások (TP)
+
+### 1.1. Film cím megadása alapján szűrés 
+- Azonosító: TP-01
+- Tesztesetek: TC-01, TC-02
+- Leírás: Film cím megadásának tesztelése.
+  - 0. lépés: Nyissuk meg az alkalmazást, és navigáljunk a filmek/sorozatok menüpontra.
+  - 1. lépés: Az `INPUT1` szövegbeviteli mezőbe írjuk be a `STRING1` filmcímet.
+  - 2. lépés: Nyomjuk meg az `SZŰRÉS` gombot.
+  - 3. lépés: Ellenőrizzük az eredményt. Elvárt eredmény: `STRING1`.
+
+### 1.2. Kategória alapján való szűrés tesztelése
+- Azonosító: TP-02
+- Tesztesetek: TC-03
+- Leírás: Kategória alapján történő szűrés tesztelése.
+  - 0. lépés: Nyissuk meg az alkalmazást, és navigáljunk a filmek/sorozatok menüpontra.
+  - 1. lépés: A `SELECT1` kiválasztó listából válasszuk ki a `VALUE1` értéket.
+  - 2. lépés: Nyomjuk meg az `SZŰRÉS` gombot.
+  - 3. lépés: Ellenőrizzük az eredményt. Elvárt eredmény: `VALUE1`.
+
+## 2. Tesztesetek (TC)
+
+### 2.1. Film cím megadása alapján tesztesetek
+
+#### 2.1.1. TC-01
+- TP: TP-01
+- Leírás: Film cím megadásának tesztelése.
+- Bemenet: `STRING1` = 'The Godfather'.
+- Művelet: Nyomjuk meg az `SZŰRÉS` gombot.
+- Elvárt kimenet: Az eredmény táblázat tartalma: `STRING1` = 'The Godfather'.
+
+#### 2.1.2. TC-02
+- TP: TP-01
+- Leírás: Film cím megadásának tesztelése nem létező címmel.
+- Bemenet: `STRING1` = 'éééé'.
+- Művelet: Nyomjuk meg az `SZŰRÉS` gombot.
+- Elvárt kimenet: Az eredmény táblázat üres, mivel nincs ilyen film.
+
+### 2.2. Kategória alapján való szűrés teszteset
+
+#### 2.2.1. TC-03
+- TP: TP-02
+- Leírás: Kategória alapján történő szűrés tesztelése.
+- Bemenet: `VALUE1` = 'Drama'.
+- Művelet: Nyomjuk meg az `SZŰRÉS` gombot.
+- Elvárt kimenet: Az eredmény mező tartalma `VALUE1` = 'Drama', vagyis csak a dráma kategóriájú filmeket listázza.
+
+## 3. Tesztriportok (TR)
+
+### 3.1. Film cím megadása alapján szűrés tesztriportjai
+
+#### 3.1.1. TR-01 (TC-01)
+- TP: TP-01
+  - 1. lépés: 'The Godfather' beírása.
+  - 2. lépés: A gomb egyszeri megnyomás után inaktív lett.
+  - 3. lépés: Helyes eredményt kaptam ('The Godfather').
+
+#### 3.1.2. TR-02 (TC-02)
+- TP: TP-01
+  - 1. lépés: 'éééé' beírása.
+  - 2. lépés: A gomb egyszeri megnyomás után inaktív lett.
+  - 3. lépés: Helyes eredményt kaptam (üres lista).
+
+### 3.2. Kategória alapján való szűrés tesztriportjai
+
+#### 3.2.1. TR-03 (TC-03)
+- TP: TP-02
+  - 1. lépés: A Drama kategória kiválasztása a listából.
+  - 2. lépés: A gomb egyszeri megnyomás után inaktív lett.
+  - 3. lépés: Helyes eredményt kaptam (dráma kategóriájú filmek).

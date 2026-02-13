@@ -1,0 +1,60 @@
+3. Tesztriportok (TR)
+
+3.1. Vélemény írás funkció tesztriportjai
+
+3.1.1. TR-01 (TC-01)
+
+TP: TP-01
+
+lépés: Navigáltam egy film adatlapjára.
+lépés: Beírtam a véleményem
+lépés: Megnyomtam a Vélemény közzététele gombot.
+lépés: A vélemény helyesen megjelent, dátummal kiegészítve
+
+
+
+
+3.2. Hibaüzenetek ellenőrzése tesztriportjai
+
+3.2.1. TR-02 (TC-02)
+
+TP: TP-02
+
+lépés: Navigáltam egy film adatlapjára.
+lépés: Nem írtam semmit a szövegmezőbe.
+lépés: Megnyomtam a Vélemény közzététele gombot.
+lépés: Helyes hibaüzenetet kaptam: "Kérjük, töltse ki ezt a mezőt."
+
+
+
+
+3.2.2. TR-03 (TC-03)
+
+TP: TP-02
+
+lépés: Navigáltam egy film adatlapjára.
+lépés: 1000+ karakter hosszúságú szöveget írtam be a szövegmezőbe.
+lépés: Megnyomtam a Vélemény közzététele gombot.
+lépés: Helyes hibaüzenetet kaptam: "A vélemény túl hosszú!"
+
+
+3.2.3. TR-04 (TC-04)
+
+TP: TP-04
+
+lépés: Navigáltam egy film adatlapjára.
+lépés: Mivel már van véleményem egy adott filmhez ezért csak szerkezteni tudom
+lépés: Megnyomtam a Vélemény szerkesztése gombot.
+lépés: A vélemény helyesen módosult.
+
+3.3 Nem vagyok bejelentkezve tesztriportja
+
+3.3.1 TR-05 (TC-05)
+
+TP: TP-05
+
+Lépések:
+
+lépés: Navigáltam egy film adatlapjára.
+lépés: Mivel nem vagyok bejelentkezve, ezért a Vélemény írásához regisztráljon vagy jelentkezen be! címkét érem csak el.
+

@@ -1,0 +1,10 @@
+Felhasználók lisgtája: https://wireframe.cc/pro/pp/71d473398835786
+Stábtagok listája: https://wireframe.cc/pro/pp/6b6713d59835793
+Főoldal: https://wireframe.cc/pro/pp/8e122f7e5835631
+Filmek listája https://wireframe.cc/pro/pp/f976ae2f0835791
+Film hozzáadása: https://wireframe.cc/pro/pp/ffcc81efc835678
+Stábtag hozzáadása: https://wireframe.cc/pro/pp/9059b366e835679
+Kiválasztott filmoldala: https://wireframe.cc/pro/pp/cd6bfb954835632
+Regisztráció: https://wireframe.cc/pro/pp/608885f44835627
+Bejelentkezés: https://wireframe.cc/pro/pp/68c59e2a9835628
+Kiválasztott színész oldala: https://wireframe.cc/pro/pp/27ea546b0835637

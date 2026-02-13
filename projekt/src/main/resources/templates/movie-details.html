@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Film részletei</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel='stylesheet' href='style.css'>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <style>
+    
+    	/*NAVBAR*/
+    	
+		a.navbar-brand {
+		    white-space: normal;
+		    text-align: center;
+		    word-break: break-all;
+		}
+		
+		
+		
+		.navbar-nav .nav-item {
+		    margin-left: 10px;
+		}
+		
+		.navbar-nav .nav-item .nav-link {
+		    color: #0366d6;
+		    transition: color 0.3s, background-color 0.3s;
+		    height: 50px;
+		    font-size: 24px;
+		}
+		
+		.navbar-nav .nav-item .nav-link:hover {
+		    color: #ffffff;
+		    background-color: #c7c6c3;
+		    border-radius: 5px;
+		}
+		
+		.navbar-nav .nav-item .nav-link.active {
+		    color: #ffffff;
+		    background-color: #007bff;
+		    font-weight: bold;
+		    border-radius: 5px;
+		    transition: color 0.3s, background-color 0.3s;
+		}
+		a {
+		    color: #0366d6;
+		}
+		.btn-primary {
+		    color: #fff;
+		    background-color: #1b6ec2;
+		    border-color: #1861ac;
+		}
+		.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+		    color: #fff;
+		    background-color: #1b6ec2;
+		    border-color: #1861ac;
+		}
+        /* Vélemények doboza */
+        .review {
+            background-color: #f8f9fa; /* világos háttérszín */
+            padding: 20px;
+            margin-bottom: 15px; /* távolság a következő véleménytől */
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* enyhe árnyék */
+            border: 1px solid #ddd; /* világos határvonal */
+        }
+
+        .review p {
+            margin: 8px 0; /* távolság a bekezdések között */
+        }
+
+        /* Felhasználói ID és dátum kiemelése */
+        .review strong {
+            color: #0366d6;
+        }
+
+        /* Elválasztó vonal a vélemények között */
+        .review + .review {
+            border-top: 2px solid #e5e5e5; /* vékony vonal a vélemények között */
+            padding-top: 15px;
+        }
+
+        /* Dátum formázás */
+        .review .date {
+            font-style: italic;
+            color: #6c757d;
+        }
+
+        /* Film adatok stílusa */
+        .movie-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .movie-info h3 {
+            font-size: 24px;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .movie-info p {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .movie-info strong {
+            color: #343a40;
+        }
+
+        .movie-datas {
+            display: flex;
+        }
+
+        .movie-image-container{
+            max-width: 35%;
+            height: 500px;
+            img {
+				width: 100%;
+				height: 100%;
+            	object-fit: scale-down;
+        	}
+        }
+
+        /* Film adatok táblázata */
+        .movie-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .movie-info table, th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .movie-info th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .movie-info td {
+            background-color: #f8f9fa;
+        }
+
+        /* Részletesebb formázás az ID és vélemények szövegére */
+        .review-user-id {
+            font-size: 14px;
+            font-weight: bold;
+            color: #343a40;
+        }
+
+        .review-description {
+            font-size: 16px;
+            color: #495057;
+        }
+
+        /* Vélemények szétválasztása */
+        hr {
+            border: 1px solid #ddd;
+            margin: 15px 0;
+        }
+
+        /* Az alapértelmezett h3 stílus módosítása */
+        h3 {
+            color: #007bff;
+            font-weight: bold;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+		h2 {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		}
+		
+		h2 .btn {
+		    font-size: 14px;
+		    padding: 6px 12px;
+		    margin-left: 15px;
+		}
+		
+		.main-container {
+		    width: 80%;
+		    margin: 0 auto;
+		    padding: 20px;
+		    background-color: #f9f9f9;
+		    border-radius: 8px;
+		    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+		
+		
+		.main-container h2 {
+		    text-align: center;
+		    font-size: 24px;
+		    color: #333;
+		    margin-bottom: 20px;
+		}
+    </style>
+
+</head>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <!-- Logo vagy cím a bal oldalon -->
+            <a class="navbar-brand" href="/">
+                <img src="/images/logo.jpg" alt="MovieBase Logo" style="width: 140px; height: 100px; margin-right: 8px;">
+            </a>
+
+            <!-- Nav elemek jobbra tolása -->
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/">Főoldal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark active" href="/movie">Filmek/Sorozatok</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/actor">Színészek</a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/loginuser">Bejelentkezés</a>
+                    </li>
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/register">Regisztráció</a>
+                    </li>
+                    <li sec:authorize="hasAuthority('ROLE_ADMIN')" class="nav-item">
+                        <a class="nav-link text-dark" href="/admin">ADMIN</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/profile">Profil</a>
+                    </li>
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <a class="nav-link text-dark" href="/logout">Kijelentkezés</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<body>
+	<div class="main-container">	
+		<div>
+		    <p><strong>Értékelés:</strong> <span th:text="${averageRating}"></span>/10</p>
+		</div>
+		
+		<h2>
+		    <span th:text="${movie.name}"></span>
+		
+		    <!-- Csak bejelentkezett felhasználók számára jelenik meg -->
+		    <span th:if="${#authorization.expression('isAuthenticated()')}" style="float: right;">
+		        <!-- Kedvencekhez adás/törlés -->
+		        <form th:action="@{${favoriteExists} ? '/profile/favorite/remove' : '/profile/favorite/add'}" method="post" style="display: inline;">
+		            <input type="hidden" name="movieId" th:value="${movie.id}" />
+		            <button type="submit" class="btn" th:classappend="${favoriteExists} ? 'btn-danger' : 'btn-primary'">
+		                <span th:text="${favoriteExists} ? 'Kedvencek törlése' : 'Kedvencekhez adás'"></span>
+		            </button>
+		        </form>
+		        <!-- Értékelés hozzáadása/frissítése -->
+		       
+		        <form th:action="@{/profile/rating/add}" method="post" style="display: inline; margin-left: 10px;">
+		        	<label for="ratingSelect" style="font-size: 0.7em;margin-right: 5px;">Értékeld a filmet:</label>
+		            <input type="hidden" name="movieId" th:value="${movie.id}" />
+		            <select name="rating" class="form-control" id="ratingSelect" style="display: inline-block; width: auto;">
+		                <option th:if="${userRating == null}" disabled selected>Még nem értékeltél</option>
+		                <option th:each="i : ${#numbers.sequence(1, 10)}" th:value="${i}" th:text="${i}" th:selected="${i == userRating}"></option>
+		            </select>
+		            <button type="submit" class="btn btn-primary">Értékelés mentése</button>
+		        </form>
+		    </span>
+		</h2>
+		
+		
+		
+		<div th:if="${movie != null}" class="movie-info">
+		
+		    <h3>Film Információk:</h3>
+			<div class="movie-datas">
+				<div class="movie-image-container">
+					<img th:src="@{${movie.image}}" alt="Movie-image">
+				</div>
+				<table>
+					<tr>
+						<th>Időtartam</th>
+						<td><span th:text="${movie.time / 60} + 'h '"></span><span th:text="${movie.time % 60} + 'min'"></span></td>
+					</tr>
+					<tr>
+						<th>Kiadás Éve</th>
+						<td><span th:text="${movie.release}"></span></td>
+					</tr>
+					<tr>
+						<th>Műfajok</th>
+						<td>
+							<span th:each="genre, iter : ${genres}">
+								<span th:text="${genre.name}"></span>
+								<span th:if="${!iter.last}">, </span>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<th>Színészek</th>
+						<td>
+							<span th:each="actor, iter : ${actors}">
+								<span th:text="${actor.name}"></span>
+								<span th:if="${!iter.last}">, </span>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<th>Rendező</th>
+						<td><span th:text="${movie.director}"></span></td>
+					</tr>
+					<tr>
+						<th>Leírás</th>
+						<td><span th:text="${movie.description}"></span></td>
+					</tr>
+					<tr>
+						<th>Évad</th>
+						<td><span th:text="${movie.season}"></span></td>
+					</tr>
+					<tr>
+						<th>Epizód</th>
+						<td><span th:text="${movie.episode}"></span></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<span th:if="${#authorization.expression('isAuthenticated()') and reviewExists}">
+			<h3>Vélemény szerkesztése</h3>
+		</span>
+		<span th:if="${!reviewExists}">
+			<h3>Vélemény írása</h3>
+		</span>
+		<span th:if="${#authorization.expression('isAuthenticated()')}">
+			<p></p>
+			<span th:if="${!reviewExists}">
+				<form th:action="@{/movie/review/add/{movie_id}(movie_id=${movie.id})}" method="post">
+					<input type="hidden" name="movie_id" th:value="${movie.id}" />
+
+					<label for="description"><strong style="font-size: 1.2em;margin-right: 5px;">Vélemény:</strong></label><br>
+					<textarea id="description" name="description" style="width: 100%;border-radius: 5px;" rows="5" required></textarea><br><br>
+					<button type="submit" class="btn btn-primary" style="margin: 0 0 15px 0">Vélemény közzététele</button>
+				</form>
+			</span>
+			<span th:if="${reviewExists}">
+				<p style="font-size: 1.2em; color: #007bff;">Önnek már van létező véleménye ehhez a filmhez!</p>
+				<form th:action="@{/movie/review/edit/{movie_id}(movie_id=${movie.id})}" method="post">
+					<input type="hidden" name="movie_id" th:value="${movie.id}" />
+
+					<label for="update-description"><strong style="font-size: 1.2em;margin-right: 5px;">Vélemény:</strong></label><br>
+					<textarea id="update-description" name="update-description" style="width: 100%;border-radius: 5px;" rows="5" required></textarea><br><br>
+					<button type="submit" class="btn btn-primary" style="margin: 0 0 15px 0">Vélemény szerkesztése</button>
+				</form>
+			</span>
+		</span>
+		<span th:if="${!#authorization.expression('isAuthenticated()')}">
+			<p style="font-size: 1.2em; color: #007bff;">Vélemény írásához regisztráljon vagy jelentkezen be!</p>
+		</span>
+		<h3>Vélemények:</h3>
+		<div th:if="${reviews != null and !reviews.isEmpty()}">
+		    <div th:each="review : ${reviews}">
+		        <div class="review">
+		            <p class="review-user-id"><strong>Felhasználó ID:</strong> <span th:text="${review.user_id}"></span></p>
+		            <p class="review-description"><strong>Vélemény:</strong> <span th:text="${review.description}"></span></p>
+		            <p class="date"><strong>Dátum:</strong> <span th:text="${#dates.format(review.date, 'yyyy-MM-dd')}"></span></p>
+		        </div>
+		        <hr>
+		    </div>
+		</div>
+		<div th:if="${reviews == null or reviews.isEmpty()}">
+		    <p>Jelenleg nincs vélemény erről a filmről.</p>
+		</div>
+	</div>
+</body>
+</html>

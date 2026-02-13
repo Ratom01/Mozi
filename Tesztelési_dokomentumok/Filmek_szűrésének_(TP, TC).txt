@@ -1,0 +1,109 @@
+### Teszteljárás (TestProcedure – TP)
+
+#### 3.1. Rendezés
+
+**Cél:** Tesztelni a rendezési funkciók működését különböző kritériumok szerint.
+
+##### **Tesztlépések:**
+
+1. **ID, Cím, Név, Leírás, Rendező szerint**
+   - **Lépések:**
+     1. Navigálj a rendezési funkciókhoz.
+     2. Válaszd az "A-Z" rendezést az ID, Cím, Név, Leírás, Rendező szerint.
+     3. Ellenőrizd, hogy az elemek az előzőleg kiválasztott sorrend szerint jelennek meg.
+     4. Válaszd a "Z-A" rendezést és ismételd meg az ellenőrzést.
+     5. Hasonlítsd össze a rendezés előző és következő állapotát.
+   - **Elvárt eredmény:**
+     - Az elemek megfelelően rendeződnek az "A-Z" és "Z-A" sorrendben.
+     - A sorrend helyes, és a nézet frissül a megfelelő sorrendben.
+
+2. **Megjelenési dátum szerint (Régebbi-előre, Újabb-előre)**
+   - **Lépések:**
+     1. Válaszd a "Régebbi-előre" rendezést.
+     2. Ellenőrizd, hogy a legkorábbi dátumú elemek jelennek meg először.
+     3. Válaszd az "Újabb-előre" rendezést.
+     4. Ellenőrizd, hogy a legújabb dátumú elemek jelennek meg először.
+   - **Elvárt eredmény:**
+     - A dátumok helyesen rendeződnek "Régebbi-előre" és "Újabb-előre" módon.
+  
+3. **Időtartam szerint (Csökkenő és Növekvő sorrendben)**
+   - **Lépések:**
+     1. Válaszd a "Csökkenő sorrend" rendezést.
+     2. Ellenőrizd, hogy a leghosszabb időtartamú elemek jelennek meg először.
+     3. Válaszd a "Növekvő sorrend" rendezést.
+     4. Ellenőrizd, hogy a legrövidebb időtartamú elemek jelennek meg először.
+   - **Elvárt eredmény:**
+     - Az időtartamok helyesen rendeződnek csökkenő és növekvő sorrendben.
+
+#### 3.2. Szűrés
+
+**Cél:** Tesztelni a szűrési funkciók működését.
+
+##### **Tesztlépések:**
+
+1. **Típus (Film vagy Sorozat)**
+   - **Lépések:**
+     1. Válaszd a "Film" típust.
+     2. Ellenőrizd, hogy csak filmek jelennek meg.
+     3. Válaszd a "Sorozat" típust.
+     4. Ellenőrizd, hogy csak sorozatok jelennek meg.
+   - **Elvárt eredmény:**
+     - A szűrés csak a megfelelő típusú elemeket jeleníti meg.
+
+2. **Megjelenési év (Intervallumban, Minimum és Maximum)**
+   - **Lépések:**
+     1. Válaszd a megjelenési év szűrését, és add meg az intervallumot (pl. 2010-2020).
+     2. Ellenőrizd, hogy csak azok az elemek jelennek meg, amelyek megfelelnek az intervallumnak.
+   - **Elvárt eredmény:**
+     - Csak az adott év intervallumban megjelenő elemek jelennek meg.
+
+3. **Rendező szerinti szűrés (Egyedi rendezők kiválasztása)**
+   - **Lépések:**
+     1. Válaszd ki az egyedi rendezőt.
+     2. Ellenőrizd, hogy csak azok az elemek jelennek meg, amelyeket a kiválasztott rendező készített.
+   - **Elvárt eredmény:**
+     - Csak az adott rendező által készített elemek jelennek meg.
+
+#### 3.3. Keresés
+
+**Cél:** Tesztelni a keresési funkció működését kulcsszó alapján.
+
+##### **Tesztlépések:**
+
+1. **Kulcsszó alapú keresés (Cím)**
+   - **Lépések:**
+     1. Adjon meg egy kulcsszót a cím mezőben.
+     2. Ellenőrizd, hogy a keresett kulcsszóval rendelkező elemek jelennek meg.
+   - **Elvárt eredmény:**
+     - Csak azok az elemek jelennek meg, amelyek tartalmazzák a megadott kulcsszót a címükben.
+
+#### Teszteset (TestCase – TC)
+
+**Teszt esetek:**
+
+1. **TC1 - Rendezés A-Z szerint:**
+   - **Bemenet:** "A-Z" rendezés.
+   - **Elvárt eredmény:** Az elemek ábécé sorrendben jelennek meg.
+
+2. **TC2 - Megjelenési év szűrés (2010-2020):**
+   - **Bemenet:** Év intervallum 2010-2020.
+   - **Elvárt eredmény:** Csak azok az elemek jelennek meg, amelyek 2010 és 2020 között jelentek meg.
+
+3. **TC3 - Keresés kulcsszó alapján (Cím):**
+   - **Bemenet:** "Action" kulcsszó a cím mezőben.
+   - **Elvárt eredmény:** Az összes olyan elem megjelenítése, amely tartalmazza az "Action" szót a címében.
+
+#### Tesztriport (TestRiport – TR)
+
+A teszteset végrehajtásának eredményei, a helyes vagy helytelen működés dokumentálása:
+
+1. **TR1 - Rendezés A-Z:**
+   - **Eredmény:** Helyes. Az elemek megfelelően rendeződtek A-Z sorrendben.
+
+2. **TR2 - Megjelenési év szűrés:**
+   - **Eredmény:** Helyes. Csak azok az elemek jelentek meg, amelyek 2010 és 2020 között jelentek meg.
+
+3. **TR3 - Keresés kulcsszó alapján (Cím):**
+   - **Eredmény:** Helyes. A "Action" kulcsszót tartalmazó elemek helyesen megjelennek.
+
+A tesztelő csapat feljegyzi az eredményeket és bármilyen problémát a tesztnaplóban.
